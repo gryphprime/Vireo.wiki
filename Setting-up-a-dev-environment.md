@@ -1,0 +1,37 @@
+## Requirements
+* Docker
+* Python
+
+## Instructions
+1. Create a bot token by following the instructions [here](https://github.com/reactiflux/discord-irc/wiki/Creating-a-discord-bot-&-getting-a-token).
+2. Initialize a MariaDB container using Docker. For example, you can use the following command: 
+
+```
+docker run -d --name mariadb -p 127.0.0.1:3306:3306 -v ~/UserData/mariadb:/var/lib/mysql --user 1000:1000 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_PASSWORD=password -e MYSQL_USER=mariadb_user -e MYSQL_DATABASE=mariadb_db mariadb:10.7
+```
+
+3. Create a launch configuration. For example, below is the launch configuration for VSCode:
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Current File",
+            "type": "python",
+            "request": "launch",
+            "program": "main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "BOT_TOKEN": "", // Put your bot token here
+                "MARIADB_USER": "root",
+                "MARIADB_PASSWORD": "root"
+                // Optional: MARIADB_URI, MARIADB_PORT, MARIADB_DB
+              }
+        }
+    ]
+}
+```
+
+4. Invite the bot to your server by using the following link and replacing `YOURCLIENTID` by your bot's client ID on the developer portal `https://discord.com/oauth2/authorize?client_id=YOURCLIENTID&scope=bot%20applications.commands&permissions=535260691521`
