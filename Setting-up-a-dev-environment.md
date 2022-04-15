@@ -30,9 +30,9 @@ docker run --name mariadb -p 127.0.0.1:3306:3306 -v ~/UserData/mariadb:/var/lib/
                 "MARIADB_USER": "root",
                 "MARIADB_PASSWORD": "root",
                 // Optional
-                "MARIADB_URI": "",
-                "MARIADB_PORT": "",
-                "MARIADB_DB": ""
+                // "MARIADB_URI": "",
+                // "MARIADB_PORT": "",
+                // "MARIADB_DB": ""
             }
         }
     ]
