@@ -11,7 +11,7 @@
 docker run --name mariadb -p 127.0.0.1:3306:3306 -v ~/UserData/mariadb:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_PASSWORD=password -e MYSQL_USER=mariadb_user -e MYSQL_DATABASE=mariadb_db -d mariadb:10.7
 ```
 
-4. Create a launch configuration file. For example, below is the launch configuration for VSCode:
+4. Create a launch configuration file. For example, below is the launch configuration for VSCode (note that this config will only take effect when you're debugging):
 
 ```json
 // Placed in .vscode/launch.json
